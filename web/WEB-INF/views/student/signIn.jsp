@@ -5,7 +5,8 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>社团活动报名与签到管理系统</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>现场签到 · 社团活动报名与签到管理系统</title>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/club.css">
 </head>
 <body>
@@ -15,12 +16,8 @@
     <c:if test="${not empty sessionScope.user}">
       <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
       <c:choose>
-        <c:when test="${sessionScope.user.role == 'admin'}">
-          <a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
-        </c:when>
-        <c:when test="${sessionScope.user.role == 'leader'}">
-          <a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
-        </c:when>
+        <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a></c:when>
+        <c:when test="${sessionScope.user.role == 'leader'}"><a href="${pageContext.request.contextPath}/leader/activities">我的活动</a></c:when>
         <c:otherwise>
           <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
           <a href="${pageContext.request.contextPath}/student/signIn">现场签到</a>
@@ -28,7 +25,7 @@
       </c:choose>
       <a href="${pageContext.request.contextPath}/logout">退出(${sessionScope.user.realName})</a>
     </c:if>
-    <span id="online" style="color:#bdc3c7;font-size:13px">在线: <span id="ocnt">…</span></span>
+    <span id="online">在线: <b id="ocnt">…</b></span>
   </div>
 </div>
 <script>
@@ -40,19 +37,19 @@ setInterval(function(){
 </script>
 
 <div class="container">
-  <div class="card">
-    <h2>现场签到</h2>
+  <div class="card" style="max-width:460px;margin:40px auto">
+    <h2 style="text-align:center">📷 现场签到</h2>
     <c:if test="${not empty param.activityId}">
       <form method="post" action="${pageContext.request.contextPath}/student/signIn">
         <input type="hidden" name="activityId" value="${param.activityId}">
-        <label>请输入负责人公布的签到码</label>
-        <input type="text" name="code" maxlength="6" placeholder="6 位数字签到码" required>
-        <button class="btn" type="submit" style="margin-top:12px">签到</button>
+        <label style="text-align:center;font-size:15px">请输入负责人公布的签到码</label>
+        <input class="code-input" type="text" name="code" maxlength="6" placeholder="······" required autofocus>
+        <button class="btn btn-lg" type="submit" style="width:100%;margin-top:18px">✅ 确认签到</button>
       </form>
     </c:if>
     <c:if test="${empty param.activityId}">
-      <div class="msg">请从活动详情页进入签到（活动进行中时显示签到入口）。</div>
-      <p><a class="btn" href="${pageContext.request.contextPath}/activities">去活动大厅</a></p>
+      <div class="empty"><div class="big">📋</div>请从活动详情页进入签到<br><span class="muted">活动进行中时，详情页会显示签到入口</span></div>
+      <p style="text-align:center"><a class="btn" href="${pageContext.request.contextPath}/activities">去活动大厅</a></p>
     </c:if>
   </div>
 </div>

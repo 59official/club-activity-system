@@ -40,13 +40,27 @@ setInterval(function(){
 </script>
 
 <div class="container">
-  <div class="card">
-    <h2>签到结果</h2>
+  <div class="card" style="max-width:520px;margin:40px auto">
     <c:choose>
-      <c:when test="${msg == 'OK'}"><div class="msg">签到成功！</div></c:when>
-      <c:otherwise><div class="msg err">${msg}</div></c:otherwise>
+      <c:when test="${msg == 'OK'}">
+        <div class="result-banner ok">
+          <div class="rb-icon">✅</div>
+          <div class="rb-title">签到成功！</div>
+          <div class="rb-sub">感谢准时到场，本次活动已记录</div>
+        </div>
+      </c:when>
+      <c:otherwise>
+        <div class="result-banner err">
+          <div class="rb-icon">😕</div>
+          <div class="rb-title">签到未成功</div>
+          <div class="rb-sub">${msg}</div>
+        </div>
+      </c:otherwise>
     </c:choose>
-    <p><a class="btn" href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a></p>
+    <p style="text-align:center">
+      <a class="btn btn-lg" href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
+      <a class="btn ghost btn-lg" href="${pageContext.request.contextPath}/activities">活动大厅</a>
+    </p>
   </div>
 </div>
 

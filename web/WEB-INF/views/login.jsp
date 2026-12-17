@@ -5,31 +5,14 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>社团活动报名与签到管理系统</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 社团活动报名与签到管理系统</title>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/club.css">
 </head>
 <body>
 <div class="topbar">
   <div class="brand">社团活动报名与签到管理系统</div>
-  <div class="links">
-    <c:if test="${not empty sessionScope.user}">
-      <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
-      <c:choose>
-        <c:when test="${sessionScope.user.role == 'admin'}">
-          <a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
-        </c:when>
-        <c:when test="${sessionScope.user.role == 'leader'}">
-          <a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
-        </c:when>
-        <c:otherwise>
-          <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
-          <a href="${pageContext.request.contextPath}/student/signIn">现场签到</a>
-        </c:otherwise>
-      </c:choose>
-      <a href="${pageContext.request.contextPath}/logout">退出(${sessionScope.user.realName})</a>
-    </c:if>
-    <span id="online" style="color:#bdc3c7;font-size:13px">在线: <span id="ocnt">…</span></span>
-  </div>
+  <div class="links"><span id="online" style="color:#cdd6ff;font-size:13px">在线: <b id="ocnt">…</b></span></div>
 </div>
 <script>
 setInterval(function(){
@@ -40,21 +23,28 @@ setInterval(function(){
 </script>
 
 <div class="container login-wrap">
+  <div class="login-hero">
+    <div class="lh-title">欢迎来到社团活动中心 🎉</div>
+    <div class="lh-sub">浏览活动 · 一键报名 · 现场扫码签到 · 报名记录随时可查</div>
+    <div class="lh-demo">
+      演示账号：<br>
+      <b>admin / 123456</b>（管理员）·
+      <b>leader1 / 123456</b>（计算机协会负责人）·
+      <b>leader2 / 123456</b>（青志协负责人）·<br>
+      <b>student1~4 / 123456</b>（学生）
+    </div>
+  </div>
   <div class="card">
-    <h2>登录</h2>
-    <c:if test="${not empty param.err}"><div class="msg err">用户名或密码错误</div></c:if>
+    <h2>账号登录</h2>
+    <c:if test="${not empty param.err}"><div class="msg err">用户名或密码错误，请重试</div></c:if>
     <c:if test="${not empty param.msg}"><div class="msg err">${param.msg}</div></c:if>
     <form method="post" action="${pageContext.request.contextPath}/login">
       <label>用户名</label>
-      <input type="text" name="username" required>
+      <input type="text" name="username" placeholder="请输入用户名" required autofocus>
       <label>密码</label>
-      <input type="password" name="password" required>
-      <button class="btn" type="submit" style="width:100%;margin-top:14px">登 录</button>
+      <input type="password" name="password" placeholder="请输入密码" required>
+      <button class="btn btn-lg" type="submit" style="width:100%;margin-top:18px">登 录</button>
     </form>
-    <p style="margin-top:14px;color:#888;font-size:13px">
-      演示账号：admin/123456（管理员）· leader1/123456（计算机协会负责人）·
-      leader2/123456（青志协负责人）· student1~4/123456（学生）
-    </p>
   </div>
 </div>
 

@@ -5,7 +5,8 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>社团活动报名与签到管理系统</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>报名结果 · 社团活动报名与签到管理系统</title>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/club.css">
 </head>
 <body>
@@ -15,12 +16,8 @@
     <c:if test="${not empty sessionScope.user}">
       <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
       <c:choose>
-        <c:when test="${sessionScope.user.role == 'admin'}">
-          <a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
-        </c:when>
-        <c:when test="${sessionScope.user.role == 'leader'}">
-          <a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
-        </c:when>
+        <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a></c:when>
+        <c:when test="${sessionScope.user.role == 'leader'}"><a href="${pageContext.request.contextPath}/leader/activities">我的活动</a></c:when>
         <c:otherwise>
           <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
           <a href="${pageContext.request.contextPath}/student/signIn">现场签到</a>
@@ -28,7 +25,7 @@
       </c:choose>
       <a href="${pageContext.request.contextPath}/logout">退出(${sessionScope.user.realName})</a>
     </c:if>
-    <span id="online" style="color:#bdc3c7;font-size:13px">在线: <span id="ocnt">…</span></span>
+    <span id="online">在线: <b id="ocnt">…</b></span>
   </div>
 </div>
 <script>
@@ -40,13 +37,27 @@ setInterval(function(){
 </script>
 
 <div class="container">
-  <div class="card">
-    <h2>报名结果</h2>
+  <div class="card" style="max-width:520px;margin:40px auto">
     <c:choose>
-      <c:when test="${msg == 'OK'}"><div class="msg">报名成功！</div></c:when>
-      <c:otherwise><div class="msg err">${msg}</div></c:otherwise>
+      <c:when test="${msg == 'OK'}">
+        <div class="result-banner ok">
+          <div class="rb-icon">🎉</div>
+          <div class="rb-title">报名成功！</div>
+          <div class="rb-sub">活动开始前请留意短信 / 站内提醒，按时到场</div>
+        </div>
+      </c:when>
+      <c:otherwise>
+        <div class="result-banner err">
+          <div class="rb-icon">😕</div>
+          <div class="rb-title">报名未成功</div>
+          <div class="rb-sub">${msg}</div>
+        </div>
+      </c:otherwise>
     </c:choose>
-    <p><a class="btn" href="${pageContext.request.contextPath}/activities">返回活动大厅</a></p>
+    <p style="text-align:center">
+      <a class="btn btn-lg" href="${pageContext.request.contextPath}/activities">返回活动大厅</a>
+      <a class="btn ghost btn-lg" href="${pageContext.request.contextPath}/student/myRegistrations">查看我的报名</a>
+    </p>
   </div>
 </div>
 
