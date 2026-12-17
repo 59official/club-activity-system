@@ -1,6 +1,8 @@
 package com.club.servlet;
 
+import com.club.dao.ClubDao;
 import com.club.entity.Activity;
+import com.club.entity.Club;
 import com.club.entity.User;
 import com.club.service.ActivityService;
 
@@ -25,7 +27,17 @@ public class PublishServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        exposeClub(req);
         req.getRequestDispatcher("/WEB-INF/views/leader/publish.jsp").forward(req, resp);
+    }
+
+    /** 页面显示"主办社团"，让负责人知道申请将以哪个社团的名义提交。 */
+    private void exposeClub(HttpServletRequest req) {
+        User user = (User) req.getSession().getAttribute("user");
+        if (user != null) {
+            Club club = new ClubDao().findByLeaderId(user.getId());
+            req.setAttribute("club", club);
+        }
     }
 
     @Override
@@ -99,6 +111,7 @@ public class PublishServlet extends HttpServlet {
         if (!errors.isEmpty()) {
             req.setAttribute("form", form);
             req.setAttribute("errors", errors);
+            exposeClub(req);
             req.getRequestDispatcher("/WEB-INF/views/leader/publish.jsp").forward(req, resp);
             return;
         }

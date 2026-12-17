@@ -186,6 +186,15 @@
   </servlet-mapping>
 
   <servlet>
+    <servlet-name>AdminActivitiesServlet</servlet-name>
+    <servlet-class>com.club.servlet.AdminActivitiesServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AdminActivitiesServlet</servlet-name>
+    <url-pattern>/admin/activities</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
     <servlet-name>OnlineCountServlet</servlet-name>
     <servlet-class>com.club.servlet.OnlineCountServlet</servlet-class>
   </servlet>

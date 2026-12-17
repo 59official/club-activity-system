@@ -32,6 +32,7 @@ public class AdminDashServlet extends HttpServlet {
         req.setAttribute("activityCount", all.size());
         req.setAttribute("regCount", totalReg);
         req.setAttribute("signedCount", signed);
+        req.setAttribute("pendingCount", new ActivityDao().countByAuditStatus("PENDING"));
         req.getRequestDispatcher("/WEB-INF/views/admin/dashboard.jsp").forward(req, resp);
     }
 }

@@ -17,6 +17,7 @@
       <c:choose>
         <c:when test="${sessionScope.user.role == 'admin'}">
           <a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
+      <a href="${pageContext.request.contextPath}/admin/activities">活动审核</a>
         </c:when>
         <c:when test="${sessionScope.user.role == 'leader'}">
           <a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
@@ -43,7 +44,9 @@ setInterval(function(){
 
 <div class="container">
   <div class="card">
-    <h2>发布活动</h2>
+    <h2>申请发布活动</h2>
+    <div class="field-hint" style="margin-top:0">提交后由社团管理员审核，审核通过后活动才会出现在活动大厅并接受报名。</div>
+    <div style="margin:12px 0 14px"><span class="muted">主办社团：</span><b>${club.name}</b><span class="muted">　申请人：${sessionScope.user.realName}</span></div>
     <c:if test="${not empty errors['_form']}"><div class="msg err">${errors['_form']}</div></c:if>
     <c:if test="${not empty msg}"><div class="msg err">${msg}</div></c:if>
     <form method="post" action="${pageContext.request.contextPath}/leader/publish" novalidate>
@@ -79,7 +82,7 @@ setInterval(function(){
       <c:if test="${not empty errors.regDeadline}"><div class="err-msg">${errors.regDeadline}</div></c:if>
 
       <div style="margin-top:16px">
-        <button class="btn" type="submit">发布</button>
+        <button class="btn" type="submit">提交申请</button>
         <a class="btn ghost" href="${pageContext.request.contextPath}/leader/activities">取消</a>
       </div>
     </form>

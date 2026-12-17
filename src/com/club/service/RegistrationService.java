@@ -24,6 +24,7 @@ public class RegistrationService {
     public String register(int activityId, int userId) {
         Activity a = activityDao.findById(activityId);
         if (a == null) return "活动不存在";
+        if (!"APPROVED".equals(a.getAuditStatus())) return "该活动申请尚未通过社团管理员审核，暂不可报名";
         if (a.getRegOpen() == null || a.getRegOpen() != 1) return "报名已截止或名额已满";
         if (a.getRegDeadline().before(new Timestamp(System.currentTimeMillis()))) {
             return "报名已截止";

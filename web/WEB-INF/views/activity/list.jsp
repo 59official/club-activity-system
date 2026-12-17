@@ -16,7 +16,8 @@
     <c:if test="${not empty sessionScope.user}">
       <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
       <c:choose>
-        <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a></c:when>
+        <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
+      <a href="${pageContext.request.contextPath}/admin/activities">活动审核</a></c:when>
         <c:when test="${sessionScope.user.role == 'leader'}"><a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
       <a href="${pageContext.request.contextPath}/leader/members">社团成员</a></c:when>
         <c:otherwise>
@@ -60,7 +61,7 @@ setInterval(function(){
         <div class="activity-card">
           <div class="ac-top">
             <div>
-              <div class="ac-club">${a.clubName}</div>
+              <div class="ac-club">主办社团 · ${a.clubName}</div>
               <h3>${a.title}</h3>
             </div>
             <c:choose>

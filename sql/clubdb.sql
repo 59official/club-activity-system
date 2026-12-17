@@ -61,10 +61,15 @@ CREATE TABLE activity (
   sign_code    CHAR(6)      NULL COMMENT '现场签到码（发布时生成）',
   reg_open     TINYINT      NOT NULL DEFAULT 1 COMMENT '报名是否开放（满员自动关）',
   status       TINYINT      NOT NULL DEFAULT 0 COMMENT '0报名中 1进行中 2已结束 3已归档',
+  audit_status VARCHAR(16)  NOT NULL DEFAULT 'APPROVED' COMMENT '审核状态：PENDING待审核/APPROVED已通过/REJECTED已驳回',
+  audit_remark VARCHAR(255) NULL COMMENT '审核意见（驳回理由）',
+  apply_time   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '申请提交时间',
+  audit_time   DATETIME     NULL COMMENT '审核时间',
   created_at   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   KEY idx_club (club_id),
-  KEY idx_time (activity_time)
+  KEY idx_time (activity_time),
+  KEY idx_audit (audit_status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='活动';
 
 -- ------------------------------------------------------------

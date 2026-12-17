@@ -15,6 +15,16 @@ public class Activity {
     private String signCode;
     private Integer regOpen;
     private Integer status;
+    /** 审核状态：PENDING 待审核 / APPROVED 已通过 / REJECTED 已驳回 */
+    private String auditStatus;
+    /** 审核意见（驳回理由） */
+    private String auditRemark;
+    /** 申请提交时间 */
+    private Timestamp applyTime;
+    /** 审核时间 */
+    private Timestamp auditTime;
+    /** 主办社团的负责人姓名（JOIN sys_user 得到） */
+    private String leaderName;
     private Integer registeredCount;
     private Integer remain;
 
@@ -42,6 +52,16 @@ public class Activity {
     public void setRegOpen(Integer regOpen) { this.regOpen = regOpen; }
     public Integer getStatus() { return status; }
     public void setStatus(Integer status) { this.status = status; }
+    public String getAuditStatus() { return auditStatus; }
+    public void setAuditStatus(String auditStatus) { this.auditStatus = auditStatus; }
+    public String getAuditRemark() { return auditRemark; }
+    public void setAuditRemark(String auditRemark) { this.auditRemark = auditRemark; }
+    public Timestamp getApplyTime() { return applyTime; }
+    public void setApplyTime(Timestamp applyTime) { this.applyTime = applyTime; }
+    public Timestamp getAuditTime() { return auditTime; }
+    public void setAuditTime(Timestamp auditTime) { this.auditTime = auditTime; }
+    public String getLeaderName() { return leaderName; }
+    public void setLeaderName(String leaderName) { this.leaderName = leaderName; }
     public Integer getRegisteredCount() { return registeredCount; }
     public void setRegisteredCount(Integer registeredCount) { this.registeredCount = registeredCount; }
     public Integer getRemain() { return remain; }

@@ -17,6 +17,7 @@
       <c:choose>
         <c:when test="${sessionScope.user.role == 'admin'}">
           <a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
+      <a href="${pageContext.request.contextPath}/admin/activities">活动审核</a>
         </c:when>
         <c:when test="${sessionScope.user.role == 'leader'}">
           <a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>

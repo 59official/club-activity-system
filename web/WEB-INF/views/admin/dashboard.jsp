@@ -46,12 +46,14 @@ setInterval(function(){
     <div class="box"><div class="num">${activityCount}</div><div class="lab">进行中活动</div></div>
     <div class="box"><div class="num">${regCount}</div><div class="lab">总报名人次</div></div>
     <div class="box"><div class="num">${signedCount}</div><div class="lab">已签到人次</div></div>
+    <div class="box"><div class="num">${pendingCount}</div><div class="lab">待审核活动申请</div></div>
   </div>
   <div class="card" style="margin-top:18px">
     <h2>管理功能</h2>
     <p>
       <a class="btn" href="${pageContext.request.contextPath}/admin/clubs">社团与发布权限管理</a>
       <a class="btn" href="${pageContext.request.contextPath}/admin/users">学生账号管理</a>
+      <a class="btn" href="${pageContext.request.contextPath}/admin/activities">活动申请审核（${pendingCount}）</a>
     </p>
   </div>
 </div>

@@ -17,6 +17,7 @@
       <c:choose>
         <c:when test="${sessionScope.user.role == 'admin'}">
           <a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
+      <a href="${pageContext.request.contextPath}/admin/activities">活动审核</a>
         </c:when>
         <c:when test="${sessionScope.user.role == 'leader'}">
           <a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
@@ -43,12 +44,12 @@ setInterval(function(){
 
 <div class="container">
   <div class="card">
-    <h2>我发布的活动</h2>
-    <c:if test="${param.ok == 'publish'}"><div class="msg">✅ 活动发布成功！</div></c:if>
-    <p><a class="btn" href="${pageContext.request.contextPath}/leader/publish">＋ 发布新活动</a></p>
-    <c:if test="${empty list}"><div class="msg">还没有发布活动</div></c:if>
+    <h2>我发布的活动申请</h2>
+    <c:if test="${param.ok == 'publish'}"><div class="msg">✅ 活动申请已提交，等待社团管理员审核。审核通过后会出现在活动大厅。</div></c:if>
+    <p><a class="btn" href="${pageContext.request.contextPath}/leader/publish">＋ 申请发布活动</a></p>
+    <c:if test="${empty list}"><div class="msg">还没有提交过活动申请</div></c:if>
     <table>
-      <thead><tr><th>活动名称</th><th>时间</th><th>地点</th><th>名额</th><th>状态</th><th>操作</th></tr></thead>
+      <thead><tr><th>活动名称</th><th>时间</th><th>地点</th><th>名额</th><th>活动状态</th><th>审核状态</th><th>操作</th></tr></thead>
       <tbody>
       <c:forEach var="a" items="${list}">
         <tr>
@@ -65,12 +66,26 @@ setInterval(function(){
             </c:choose>
           </td>
           <td>
-            <a href="${pageContext.request.contextPath}/leader/regList/${a.id}">报名名单</a>
-            <c:if test="${a.status == 2 || a.status == 1}">
-              <form method="post" action="${pageContext.request.contextPath}/leader/archive/${a.id}" style="display:inline">
-                <button class="btn" type="submit">结束并归档</button>
-              </form>
+            <c:choose>
+              <c:when test="${a.auditStatus == 'PENDING'}"><span class="tag info">待审核</span></c:when>
+              <c:when test="${a.auditStatus == 'APPROVED'}"><span class="tag open">已通过</span></c:when>
+              <c:otherwise><span class="tag ended">已驳回</span></c:otherwise>
+            </c:choose>
+            <c:if test="${a.auditStatus == 'REJECTED' && not empty a.auditRemark}">
+              <div class="muted" style="font-size:12px;margin-top:4px;max-width:200px">理由：<c:out value="${a.auditRemark}"/></div>
             </c:if>
+          </td>
+          <td>
+            <c:if test="${a.auditStatus == 'APPROVED'}">
+              <a href="${pageContext.request.contextPath}/leader/regList/${a.id}">报名名单</a>
+              <c:if test="${a.status == 2 || a.status == 1}">
+                <form method="post" action="${pageContext.request.contextPath}/leader/archive/${a.id}" style="display:inline">
+                  <button class="btn" type="submit">结束并归档</button>
+                </form>
+              </c:if>
+            </c:if>
+            <c:if test="${a.auditStatus == 'PENDING'}"><span class="muted">等待管理员审核</span></c:if>
+            <c:if test="${a.auditStatus == 'REJECTED'}"><span class="muted">未通过审核，不可报名</span></c:if>
           </td>
         </tr>
       </c:forEach>

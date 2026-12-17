@@ -62,7 +62,39 @@ public class ActivityService {
         a.setClubId(club.getId());
         a.setSignCode(genSignCode());
         a.setRegOpen(1);
+        a.setAuditStatus("PENDING");
         dao.insert(a);
+        return "OK";
+    }
+
+    /** 管理员审核列表（待审核在前）。 */
+    public List<Activity> findAllForAudit() {
+        return dao.findAllForAudit();
+    }
+
+    /** 待审核的活动申请数量。 */
+    public int countPending() {
+        return dao.countByAuditStatus("PENDING");
+    }
+
+    /**
+     * 社团管理员审核活动申请。
+     * 通过：活动出现在活动大厅并可报名；驳回：需填写（或自动生成）理由。
+     */
+    public String audit(int activityId, boolean approve, String remark) {
+        Activity a = dao.findById(activityId);
+        if (a == null) return "活动不存在";
+        if (!"PENDING".equals(a.getAuditStatus())) return "该活动申请已经审核过，不能重复操作";
+        if (approve && (a.getActivityTime() == null
+                || !a.getActivityTime().after(new Timestamp(System.currentTimeMillis())))) {
+            return "活动时间已过，不能通过审核，请驳回该申请";
+        }
+        String r = remark == null ? "" : remark.trim();
+        if (r.length() > 255) r = r.substring(0, 255);
+        if (!approve && r.isEmpty()) r = "未通过社团管理员审核";
+        int rows = dao.updateAudit(activityId, approve ? "APPROVED" : "REJECTED", r,
+                new Timestamp(System.currentTimeMillis()));
+        if (rows <= 0) return "该活动申请已经审核过，不能重复操作";
         return "OK";
     }
 

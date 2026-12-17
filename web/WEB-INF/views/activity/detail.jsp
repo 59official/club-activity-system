@@ -16,7 +16,8 @@
     <c:if test="${not empty sessionScope.user}">
       <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
       <c:choose>
-        <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a></c:when>
+        <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
+      <a href="${pageContext.request.contextPath}/admin/activities">活动审核</a></c:when>
         <c:when test="${sessionScope.user.role == 'leader'}"><a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
       <a href="${pageContext.request.contextPath}/leader/members">社团成员</a></c:when>
         <c:otherwise>
@@ -42,17 +43,31 @@ setInterval(function(){
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
       <div>
-        <div class="ac-club" style="color:var(--brand);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">${activity.clubName}</div>
+        <div class="ac-club" style="color:var(--brand);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px">主办社团 · ${activity.clubName}</div>
         <h2 style="margin:4px 0 0">${activity.title}</h2>
       </div>
+      <c:if test="${activity.auditStatus != 'APPROVED'}">
+        <span class="tag ${activity.auditStatus == 'PENDING' ? 'info' : 'ended'}">${activity.auditStatus == 'PENDING' ? '待审核' : '已驳回'}</span>
+      </c:if>
+      <c:if test="${activity.auditStatus == 'APPROVED'}">
       <c:choose>
         <c:when test="${activity.status == 1}"><span class="tag info">进行中</span></c:when>
         <c:when test="${activity.status == 2}"><span class="tag ended">已结束</span></c:when>
         <c:when test="${activity.regOpen == 0 && activity.status == 0}"><span class="tag full">名额已满</span></c:when>
         <c:otherwise><span class="tag open">报名中</span></c:otherwise>
       </c:choose>
+      </c:if>
     </div>
+    <c:if test="${activity.auditStatus != 'APPROVED'}">
+      <div class="msg err">
+        <c:choose>
+          <c:when test="${activity.auditStatus == 'PENDING'}">该活动申请正在等待社团管理员审核，审核通过后才会出现在活动大厅并接受报名。<c:if test="${not empty activity.auditRemark}">　意见：<c:out value="${activity.auditRemark}"/></c:if></c:when>
+          <c:otherwise>该活动申请未通过社团管理员审核，未公开发布。　驳回理由：<c:out value="${empty activity.auditRemark ? '未通过社团管理员审核' : activity.auditRemark}"/></c:otherwise>
+        </c:choose>
+      </div>
+    </c:if>
     <div class="kv">
+      <div class="k">主办社团</div><div class="v">${activity.clubName}<span class="muted">　申请人：<c:out value="${activity.leaderName}"/></span></div>
       <div class="k">活动时间</div><div class="v"><fmt:formatDate value="${activity.activityTime}" pattern="yyyy-MM-dd HH:mm"/></div>
       <div class="k">活动地点</div><div class="v">${activity.location}</div>
       <div class="k">名额上限</div>
