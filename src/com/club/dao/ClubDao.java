@@ -31,6 +31,15 @@ public class ClubDao {
         return DBUtil.queryOne("SELECT * FROM club WHERE name = ?", Club.class, name);
     }
 
+    public Club findById(int id) {
+        return DBUtil.queryOne("SELECT * FROM club WHERE id = ?", Club.class, id);
+    }
+
+    /** 负责人名下的社团（按 leader_id 查，更可靠）。 */
+    public Club findByLeaderId(int leaderId) {
+        return DBUtil.queryOne("SELECT * FROM club WHERE leader_id = ?", Club.class, leaderId);
+    }
+
     public int updateLeaderClub(int leaderId, Integer clubId) {
         return DBUtil.update("UPDATE sys_user SET club_id = ? WHERE id = ?", clubId, leaderId);
     }

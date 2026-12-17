@@ -174,3 +174,15 @@ UPDATE sys_user u
 JOIN club c ON c.leader_id = u.id
 SET u.club_id = c.id
 WHERE u.role = 'leader' AND u.club_id IS NULL;
+
+-- ============ 加入社团功能：社团成员表 ============
+CREATE TABLE IF NOT EXISTS club_member (
+  id        INT NOT NULL AUTO_INCREMENT,
+  club_id   INT NOT NULL,
+  user_id   INT NOT NULL,
+  joined_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_club_user (club_id, user_id),
+  KEY idx_member_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='社团成员';
+INSERT IGNORE INTO club_member(club_id, user_id) VALUES (1,4),(3,5),(1,6),(2,7),(5,4);

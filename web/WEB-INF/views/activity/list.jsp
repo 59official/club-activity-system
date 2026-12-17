@@ -17,9 +17,11 @@
       <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
       <c:choose>
         <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a></c:when>
-        <c:when test="${sessionScope.user.role == 'leader'}"><a href="${pageContext.request.contextPath}/leader/activities">我的活动</a></c:when>
+        <c:when test="${sessionScope.user.role == 'leader'}"><a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
+      <a href="${pageContext.request.contextPath}/leader/members">社团成员</a></c:when>
         <c:otherwise>
-          <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
+          <a href="${pageContext.request.contextPath}/student/clubs">社团广场</a>
+      <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
           <a href="${pageContext.request.contextPath}/student/signIn">现场签到</a>
         </c:otherwise>
       </c:choose>

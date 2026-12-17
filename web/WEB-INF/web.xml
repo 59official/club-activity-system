@@ -194,6 +194,42 @@
     <url-pattern>/online</url-pattern>
   </servlet-mapping>
 
+  <servlet>
+    <servlet-name>StudentClubsServlet</servlet-name>
+    <servlet-class>com.club.servlet.StudentClubsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StudentClubsServlet</servlet-name>
+    <url-pattern>/student/clubs</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ClubJoinServlet</servlet-name>
+    <servlet-class>com.club.servlet.ClubJoinServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ClubJoinServlet</servlet-name>
+    <url-pattern>/student/club/join</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ClubQuitServlet</servlet-name>
+    <servlet-class>com.club.servlet.ClubQuitServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ClubQuitServlet</servlet-name>
+    <url-pattern>/student/club/quit</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LeaderMembersServlet</servlet-name>
+    <servlet-class>com.club.servlet.LeaderMembersServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LeaderMembersServlet</servlet-name>
+    <url-pattern>/leader/members</url-pattern>
+  </servlet-mapping>
+
   <welcome-file-list>
     <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>
