@@ -293,6 +293,15 @@
     <url-pattern>/register</url-pattern>
   </servlet-mapping>
 
+  <servlet>
+    <servlet-name>AdminOngoingServlet</servlet-name>
+    <servlet-class>com.club.servlet.AdminOngoingServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AdminOngoingServlet</servlet-name>
+    <url-pattern>/admin/ongoing</url-pattern>
+  </servlet-mapping>
+
   <welcome-file-list>
     <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>

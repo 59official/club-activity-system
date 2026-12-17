@@ -125,6 +125,26 @@ public class ActivityService {
         }
     }
 
+    /** 正在进行（已通过审核、尚未归档/终止）的活动，供社团管理员管理。 */
+    public List<Activity> findOngoing() {
+        return dao.findOngoing();
+    }
+
+    /**
+     * 社团管理员终止活动：活动从活动大厅下架，不再接受报名与签到。
+     * 状态 4 表示「已终止」，只有进行中（含报名中）的活动可以终止。
+     */
+    public String terminate(int activityId) {
+        Activity a = dao.findById(activityId);
+        if (a == null) return "活动不存在";
+        if (a.getStatus() == null || (a.getStatus() != 0 && a.getStatus() != 1)) {
+            return "该活动已结束、已归档或已终止，不能终止";
+        }
+        int rows = dao.terminate(activityId);
+        if (rows <= 0) return "该活动已结束、已归档或已终止，不能终止";
+        return "OK";
+    }
+
     public static String fmt(Timestamp t) {
         if (t == null) return "";
         return new SimpleDateFormat("yyyy-MM-dd HH:mm").format(t);

@@ -37,6 +37,7 @@ public class AdminDashServlet extends HttpServlet {
         req.setAttribute("regCount", totalReg);
         req.setAttribute("signedCount", signed);
         req.setAttribute("pendingCount", new ActivityDao().countByAuditStatus("PENDING"));
+        req.setAttribute("ongoingCount", new ActivityDao().findOngoing().size());
         req.setAttribute("clubCount", new ClubDao().findAll().size());
         req.setAttribute("studentCount", new UserDao().countByRole("student"));
         req.setAttribute("pendingClubApplyCount", new ClubMemberDao().countPendingAll());

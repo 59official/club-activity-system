@@ -12,29 +12,41 @@
 <body>
 <div class="topbar">
   <div class="brand">社团活动报名与签到管理系统</div>
-  <div class="links">
+    <div class="links">
     <c:if test="${not empty sessionScope.user}">
-      <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
       <c:choose>
-        <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
-      <a href="${pageContext.request.contextPath}/admin/activities">活动审核</a></c:when>
-        <c:when test="${sessionScope.user.role == 'leader'}"><a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
-      <a href="${pageContext.request.contextPath}<a href="${pageContext.request.contextPath}/leader/clubApplies">入团申请</a>
-        /leader/members">社团成员</a></c:when>
+        <c:when test="${sessionScope.user.role == 'admin'}">
+          <a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
+          <a href="${pageContext.request.contextPath}/admin/ongoing">进行中的活动</a>
+          <a href="${pageContext.request.contextPath}/admin/activities">活动审核</a>
+          <a href="${pageContext.request.contextPath}/admin/clubs">社团管理</a>
+          <a href="${pageContext.request.contextPath}/admin/users">学生账号</a>
+          <a href="${pageContext.request.contextPath}/admin/announcements">公告管理</a>
+          <a href="${pageContext.request.contextPath}/announcements">公告</a>
+          <a href="${pageContext.request.contextPath}/profile">个人中心</a>
+        </c:when>
+        <c:when test="${sessionScope.user.role == 'leader'}">
+          <a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
+          <a href="${pageContext.request.contextPath}/leader/clubApplies">入团申请</a>
+          <a href="${pageContext.request.contextPath}/leader/members">社团成员</a>
+          <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
+          <a href="${pageContext.request.contextPath}/announcements">公告</a>
+          <a href="${pageContext.request.contextPath}/profile">个人中心</a>
+        </c:when>
         <c:otherwise>
+          <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
           <a href="${pageContext.request.contextPath}/student/clubs">社团广场</a>
-        <a href="${pageContext.request.contextPath}/student/myClubs">我的社团</a>
-      <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
+          <a href="${pageContext.request.contextPath}/student/myClubs">我的社团</a>
+          <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
           <a href="${pageContext.request.contextPath}/student/signIn">现场签到</a>
+          <a href="${pageContext.request.contextPath}/announcements">公告</a>
+          <a href="${pageContext.request.contextPath}/profile">个人中心</a>
         </c:otherwise>
       </c:choose>
-      <a href="${pageContext.request.contextPath}<a href="${pageContext.request.contextPath}/announcements">公告</a>
-      <a href="${pageContext.request.contextPath}<a href="${pageContext.request.contextPath}/profile">个人中心</a>
       <a href="${pageContext.request.contextPath}/logout">退出(${sessionScope.user.realName})</a>
     </c:if>
     <span id="online">在线: <b id="ocnt">…</b></span>
   </div>
-</div>
 <script>
 setInterval(function(){
   fetch("${pageContext.request.contextPath}/online").then(function(r){return r.json()}).then(function(d){
@@ -55,6 +67,7 @@ setInterval(function(){
       </c:if>
       <c:if test="${activity.auditStatus == 'APPROVED'}">
       <c:choose>
+        <c:when test="${activity.status == 4}"><span class="tag archived">已终止</span></c:when>
         <c:when test="${activity.status == 1}"><span class="tag info">进行中</span></c:when>
         <c:when test="${activity.status == 2}"><span class="tag ended">已结束</span></c:when>
         <c:when test="${activity.regOpen == 0 && activity.status == 0}"><span class="tag full">名额已满</span></c:when>
@@ -69,6 +82,9 @@ setInterval(function(){
           <c:otherwise>该活动申请未通过社团管理员审核，未公开发布。　驳回理由：<c:out value="${empty activity.auditRemark ? '未通过社团管理员审核' : activity.auditRemark}"/></c:otherwise>
         </c:choose>
       </div>
+    </c:if>
+    <c:if test="${activity.status == 4}">
+      <div class="msg err">该活动已被社团管理员终止，已从活动大厅下架，不再接受报名与签到。</div>
     </c:if>
     <div class="kv">
       <div class="k">主办社团</div><div class="v">${activity.clubName}<span class="muted">　申请人：<c:out value="${activity.leaderName}"/></span></div>
@@ -105,7 +121,7 @@ setInterval(function(){
           <p style="margin-top:16px"><a class="btn btn-lg ok" href="${pageContext.request.contextPath}/student/signIn?activityId=${activity.id}">📷 前往现场签到</a></p>
         </c:if>
         <c:if test="${loggedIn && sessionScope.user.role == 'student' && (activity.regOpen == 0 || activity.status != 0) && activity.status != 1}">
-          <p class="muted" style="margin-top:16px">该活动当前不可报名（名额已满或已结束）</p>
+          <p class="muted" style="margin-top:16px">${activity.status == 4 ? '该活动已被社团管理员终止，无法报名。' : '该活动当前不可报名（名额已满或已结束）'}</p>
         </c:if>
       </c:otherwise>
     </c:choose>

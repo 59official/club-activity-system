@@ -92,6 +92,19 @@ public class ActivityDao {
         return DBUtil.update("UPDATE activity SET status = ? WHERE id = ?", status, id);
     }
 
+    /** 社团管理员「正在进行的活动」：已通过审核且尚未归档/终止（报名中或进行中）。 */
+    public List<Activity> findOngoing() {
+        return DBUtil.queryList(
+            JOIN + " WHERE a.audit_status = 'APPROVED' AND a.status IN (0,1) ORDER BY a.activity_time, a.id DESC",
+            Activity.class);
+    }
+
+    /** 管理员终止活动：状态置 4（已终止）并关闭报名；仅对尚未结束的活动生效。 */
+    public int terminate(int activityId) {
+        return DBUtil.update(
+            "UPDATE activity SET status = 4, reg_open = 0 WHERE id = ? AND status IN (0,1)", activityId);
+    }
+
     public int updateSignCode(int id, String code) {
         return DBUtil.update("UPDATE activity SET sign_code = ? WHERE id = ?", code, id);
     }
