@@ -1,0 +1,77 @@
+package com.club.dao;
+
+import com.club.entity.Activity;
+import com.club.util.DBUtil;
+
+import java.util.List;
+
+public class ActivityDao {
+
+    private static final String JOIN =
+        "SELECT a.*, c.name AS clubName, " +
+        " (SELECT COUNT(*) FROM registration r WHERE r.activity_id = a.id) AS registeredCount " +
+        "FROM activity a JOIN club c ON c.id = a.club_id ";
+
+    /** 公开列表：报名中或进行中（未归档），按活动时间升序。 */
+    public List<Activity> findPublic(String clubId, String keyword) {
+        StringBuilder sql = new StringBuilder(JOIN + " WHERE a.status IN (0,1)");
+        List<Object> params = new java.util.ArrayList<>();
+        if (clubId != null && !clubId.isEmpty()) {
+            sql.append(" AND a.club_id = ?");
+            params.add(Integer.parseInt(clubId));
+        }
+        if (keyword != null && !keyword.isEmpty()) {
+            sql.append(" AND (a.title LIKE ? OR a.content LIKE ?)");
+            String kw = "%" + keyword + "%";
+            params.add(kw);
+            params.add(kw);
+        }
+        sql.append(" ORDER BY a.activity_time");
+        return DBUtil.queryList(sql.toString(), Activity.class,
+                params.toArray(new Object[0]));
+    }
+
+    public Activity findById(int id) {
+        return DBUtil.queryOne(
+            JOIN + " WHERE a.id = ?", Activity.class, id);
+    }
+
+    public List<Activity> findByLeader(int leaderId, int clubId) {
+        return DBUtil.queryList(
+            JOIN + " WHERE c.leader_id = ? AND a.club_id = ? ORDER BY a.activity_time DESC",
+            Activity.class, leaderId, clubId);
+    }
+
+    public List<Activity> findByClub(int clubId) {
+        return DBUtil.queryList(
+            JOIN + " WHERE a.club_id = ? ORDER BY a.activity_time DESC", Activity.class, clubId);
+    }
+
+    public int insert(Activity a) {
+        return DBUtil.update(
+            "INSERT INTO activity(club_id, title, content, location, activity_time, quota, reg_deadline, sign_code, reg_open, status) " +
+            "VALUES(?,?,?,?,?,?,?,?,?,0)",
+            a.getClubId(), a.getTitle(), a.getContent(), a.getLocation(),
+            a.getActivityTime(), a.getQuota(), a.getRegDeadline(), a.getSignCode(), a.getRegOpen());
+    }
+
+    /** 报名人数。 */
+    public int countRegistered(int activityId) {
+        return DBUtil.queryOne(
+            "SELECT COUNT(*) FROM registration WHERE activity_id = ?", Integer.class, activityId);
+    }
+
+    /** 原子关闭报名：仅当仍开放时置 0，防并发满员。 */
+    public int closeRegOpen(int activityId) {
+        return DBUtil.update(
+            "UPDATE activity SET reg_open = 0 WHERE id = ? AND reg_open = 1", activityId);
+    }
+
+    public int updateStatus(int id, int status) {
+        return DBUtil.update("UPDATE activity SET status = ? WHERE id = ?", status, id);
+    }
+
+    public int updateSignCode(int id, String code) {
+        return DBUtil.update("UPDATE activity SET sign_code = ? WHERE id = ?", code, id);
+    }
+}
