@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Tomcat 9.0.123">
+    <CLASSES>
+      <root url="jar://D:/javawebwork/apache-tomcat-9.0.123/lib/servlet-api.jar!/" />
+      <root url="jar://D:/javawebwork/apache-tomcat-9.0.123/lib/jsp-api.jar!/" />
+      <root url="jar://D:/javawebwork/apache-tomcat-9.0.123/lib/el-api.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
