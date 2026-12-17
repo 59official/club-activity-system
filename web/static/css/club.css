@@ -13,10 +13,11 @@ a{color:var(--brand);text-decoration:none;transition:color .15s}
 a:hover{color:var(--brand-2);text-decoration:underline}
 
 /* 顶栏 */
-.topbar{background:linear-gradient(90deg,#1f3a5f,#2b6777);color:#fff;padding:0 44px;display:flex;justify-content:space-between;align-items:center;height:68px;box-shadow:0 2px 10px rgba(31,58,95,.18);position:sticky;top:0;z-index:10}
+.topbar{background:linear-gradient(90deg,#1f3a5f,#2b6777);color:#fff;padding:8px 44px;display:flex;justify-content:space-between;align-items:center;min-height:68px;flex-wrap:wrap;row-gap:2px;box-shadow:0 2px 10px rgba(31,58,95,.18);position:sticky;top:0;z-index:10}
 .topbar .brand{font-size:22px;font-weight:600;letter-spacing:1px}
-.topbar .links{display:flex;align-items:center}
-.topbar .links a{color:#fff;margin-left:16px;padding:7px 16px;border-radius:18px;font-size:15px;border:1px solid transparent;opacity:.95;transition:background .15s,opacity .15s}
+.topbar .links{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.topbar .links a{color:#fff;margin-left:16px;padding:7px 16px;border-radius:18px;font-size:15px;border:1px solid transparent;opacity:.95;transition:background .15s,opacity .15s;white-space:nowrap}
+.topbar .links>span{white-space:nowrap;margin-left:16px}
 .topbar .links a:hover{background:rgba(255,255,255,.16);text-decoration:none;opacity:1;color:#fff}
 #online{color:#d5e4ef;font-size:15px;margin-left:16px}
 #online b{color:#fff}

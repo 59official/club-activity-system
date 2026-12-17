@@ -47,6 +47,7 @@
     </c:if>
     <span id="online">在线: <b id="ocnt">…</b></span>
   </div>
+</div>
 <script>
 setInterval(function(){
   fetch("${pageContext.request.contextPath}/online").then(function(r){return r.json()}).then(function(d){
