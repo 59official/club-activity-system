@@ -30,6 +30,7 @@ public class RegisterServlet extends HttpServlet {
         }
         req.setAttribute("msg", msg);
         req.setAttribute("activityId", activityId);
+        req.setAttribute("action", action);
         req.getRequestDispatcher("/WEB-INF/views/student/registerResult.jsp").forward(req, resp);
     }
 }

@@ -138,3 +138,14 @@ body.login-page{min-height:100vh;display:flex;align-items:center;justify-content
   .stat .box{min-width:120px}
   .searchbar input,.searchbar select{width:100%;flex:1 1 100%}
 }
+
+
+/* ===== 表单内联校验（2026-12-17） ===== */
+label .req{color:#d9534f;margin-left:3px}
+input.invalid,textarea.invalid,select.invalid{border-color:#d9534f!important;background:#fff8f7;box-shadow:0 0 0 3px rgba(217,83,79,.10)!important}
+input.invalid:focus,textarea.invalid:focus,select.invalid:focus{box-shadow:0 0 0 3px rgba(217,83,79,.18)!important}
+.err-msg{display:flex;align-items:flex-start;gap:6px;color:#c0392b;font-size:13.5px;margin:6px 0 2px;line-height:1.45}
+.err-msg:before{content:"⚠";font-size:12.5px;flex:none}
+.field-hint{color:#8795a6;font-size:12.5px;margin:6px 2px 0}
+.auth-link{text-align:center;margin:14px 0 0;font-size:14.5px;color:#5a6b7e}
+.auth-link a{color:#2b6777;font-weight:600}

@@ -41,6 +41,13 @@ setInterval(function(){
 <div class="container">
   <div class="card" style="max-width:520px;margin:40px auto">
     <c:choose>
+      <c:when test="${msg == 'OK' && action == 'cancel'}">
+        <div class="result-banner ok">
+          <div class="rb-icon">👋</div>
+          <div class="rb-title">已取消报名</div>
+          <div class="rb-sub">名额已释放，如需参加请重新报名</div>
+        </div>
+      </c:when>
       <c:when test="${msg == 'OK'}">
         <div class="result-banner ok">
           <div class="rb-icon">🎉</div>
@@ -51,7 +58,7 @@ setInterval(function(){
       <c:otherwise>
         <div class="result-banner err">
           <div class="rb-icon">😕</div>
-          <div class="rb-title">报名未成功</div>
+          <div class="rb-title">${action == 'cancel' ? '取消报名失败' : '报名未成功'}</div>
           <div class="rb-sub">${msg}</div>
         </div>
       </c:otherwise>

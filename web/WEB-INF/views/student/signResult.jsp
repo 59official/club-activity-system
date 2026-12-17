@@ -59,6 +59,14 @@ setInterval(function(){
         </div>
       </c:otherwise>
     </c:choose>
+    <c:if test="${msg != 'OK' && not empty activityId}">
+      <form method="post" action="${pageContext.request.contextPath}/student/signIn" novalidate style="margin:12px 0 6px">
+        <input type="hidden" name="activityId" value="${activityId}">
+        <label for="code">重新输入签到码</label>
+        <input class="code-input" type="text" id="code" name="code" maxlength="6" value="<c:out value='${code}'/>" placeholder="······">
+        <button class="btn btn-lg" type="submit" style="width:100%;margin-top:14px">✅ 再次签到</button>
+      </form>
+    </c:if>
     <p style="text-align:center">
       <a class="btn btn-lg" href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
       <a class="btn ghost btn-lg" href="${pageContext.request.contextPath}/activities">活动大厅</a>

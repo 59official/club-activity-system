@@ -44,6 +44,7 @@ setInterval(function(){
 <div class="container">
   <div class="card">
     <h2>我发布的活动</h2>
+    <c:if test="${param.ok == 'publish'}"><div class="msg">✅ 活动发布成功！</div></c:if>
     <p><a class="btn" href="${pageContext.request.contextPath}/leader/publish">＋ 发布新活动</a></p>
     <c:if test="${empty list}"><div class="msg">还没有发布活动</div></c:if>
     <table>

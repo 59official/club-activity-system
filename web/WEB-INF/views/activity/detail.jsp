@@ -66,12 +66,23 @@ setInterval(function(){
     <c:choose>
       <c:when test="${not empty msg}"><div class="msg ${msg == 'OK' ? 'ok' : 'err'}">${msg}</div></c:when>
       <c:otherwise>
-        <c:if test="${loggedIn && sessionScope.user.role == 'student' && activity.regOpen == 1 && activity.status == 0}">
+        <c:if test="${not empty regStatus}">
+          <p style="margin-top:16px">
+            <span class="tag ${regStatus == 'SIGNED' ? 'info' : (regStatus == 'ABSENT' ? 'ended' : 'open')}">${regStatus == 'SIGNED' ? '已签到' : (regStatus == 'ABSENT' ? '已标记缺席' : '已报名')}</span>
+            <c:if test="${regStatus == 'REGISTERED' && activity.regOpen == 1 && activity.status == 0}">
+              <form method="post" action="${pageContext.request.contextPath}/student/register/${activity.id}" style="display:inline;margin-left:10px" onsubmit="return confirm('确定要取消报名吗？');">
+                <input type="hidden" name="action" value="cancel">
+                <button class="btn ghost" type="submit">取消报名</button>
+              </form>
+            </c:if>
+          </p>
+        </c:if>
+        <c:if test="${loggedIn && sessionScope.user.role == 'student' && empty regStatus && activity.regOpen == 1 && activity.status == 0}">
           <form method="post" action="${pageContext.request.contextPath}/student/register/${activity.id}" style="margin-top:18px">
             <button class="btn btn-lg" type="submit">🚀 立即报名</button>
           </form>
         </c:if>
-        <c:if test="${loggedIn && sessionScope.user.role == 'student' && activity.status == 1}">
+        <c:if test="${loggedIn && sessionScope.user.role == 'student' && activity.status == 1 && (empty regStatus || regStatus == 'REGISTERED')}">
           <p style="margin-top:16px"><a class="btn btn-lg ok" href="${pageContext.request.contextPath}/student/signIn?activityId=${activity.id}">📷 前往现场签到</a></p>
         </c:if>
         <c:if test="${loggedIn && sessionScope.user.role == 'student' && (activity.regOpen == 0 || activity.status != 0) && activity.status != 1}">

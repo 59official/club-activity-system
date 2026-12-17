@@ -44,22 +44,44 @@ setInterval(function(){
 <div class="container">
   <div class="card">
     <h2>发布活动</h2>
+    <c:if test="${not empty errors['_form']}"><div class="msg err">${errors['_form']}</div></c:if>
     <c:if test="${not empty msg}"><div class="msg err">${msg}</div></c:if>
-    <form method="post" action="${pageContext.request.contextPath}/leader/publish">
-      <label>活动名称</label>
-      <input type="text" name="title" required>
-      <label>活动说明</label>
-      <textarea name="content" rows="3"></textarea>
-      <label>活动时间</label>
-      <input type="datetime-local" name="activityTime" required>
-      <label>活动地点</label>
-      <input type="text" name="location" required>
-      <label>名额上限</label>
-      <input type="text" name="quota" required>
-      <label>报名截止时间</label>
-      <input type="datetime-local" name="regDeadline" required>
-      <button class="btn" type="submit" style="margin-top:14px">发布</button>
-      <a class="btn" href="${pageContext.request.contextPath}/leader/activities">取消</a>
+    <form method="post" action="${pageContext.request.contextPath}/leader/publish" novalidate>
+      <label for="title">活动名称<span class="req">*</span></label>
+      <input type="text" id="title" name="title" placeholder="例如：Java Web 入门训练营"
+             value="<c:out value='${form.title}'/>" class="${not empty errors.title ? 'invalid' : ''}">
+      <c:if test="${not empty errors.title}"><div class="err-msg">${errors.title}</div></c:if>
+
+      <label for="content">活动说明</label>
+      <textarea id="content" name="content" rows="3" placeholder="活动内容简介（选填，最多 500 字）"
+                class="${not empty errors.content ? 'invalid' : ''}"><c:out value="${form.content}"/></textarea>
+      <c:if test="${not empty errors.content}"><div class="err-msg">${errors.content}</div></c:if>
+
+      <label for="activityTime">活动时间<span class="req">*</span></label>
+      <input type="datetime-local" id="activityTime" name="activityTime"
+             value="<c:out value='${form.activityTime}'/>" class="${not empty errors.activityTime ? 'invalid' : ''}">
+      <c:if test="${not empty errors.activityTime}"><div class="err-msg">${errors.activityTime}</div></c:if>
+
+      <label for="location">活动地点<span class="req">*</span></label>
+      <input type="text" id="location" name="location" placeholder="例如：教学楼 A302"
+             value="<c:out value='${form.location}'/>" class="${not empty errors.location ? 'invalid' : ''}">
+      <c:if test="${not empty errors.location}"><div class="err-msg">${errors.location}</div></c:if>
+
+      <label for="quota">名额上限<span class="req">*</span></label>
+      <input type="text" id="quota" name="quota" inputmode="numeric" placeholder="例如：30"
+             value="<c:out value='${form.quota}'/>" class="${not empty errors.quota ? 'invalid' : ''}">
+      <c:if test="${not empty errors.quota}"><div class="err-msg">${errors.quota}</div></c:if>
+
+      <label for="regDeadline">报名截止时间<span class="req">*</span></label>
+      <input type="datetime-local" id="regDeadline" name="regDeadline"
+             value="<c:out value='${form.regDeadline}'/>" class="${not empty errors.regDeadline ? 'invalid' : ''}">
+      <div class="field-hint">报名截止时间须早于活动时间，且晚于当前时间。</div>
+      <c:if test="${not empty errors.regDeadline}"><div class="err-msg">${errors.regDeadline}</div></c:if>
+
+      <div style="margin-top:16px">
+        <button class="btn" type="submit">发布</button>
+        <a class="btn ghost" href="${pageContext.request.contextPath}/leader/activities">取消</a>
+      </div>
     </form>
   </div>
 </div>

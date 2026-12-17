@@ -230,6 +230,15 @@
     <url-pattern>/leader/members</url-pattern>
   </servlet-mapping>
 
+  <servlet>
+    <servlet-name>StudentRegisterServlet</servlet-name>
+    <servlet-class>com.club.servlet.StudentRegisterServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StudentRegisterServlet</servlet-name>
+    <url-pattern>/register</url-pattern>
+  </servlet-mapping>
+
   <welcome-file-list>
     <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>

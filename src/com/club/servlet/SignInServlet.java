@@ -27,6 +27,7 @@ public class SignInServlet extends HttpServlet {
         String msg = new RegistrationService().signInByCode(activityId, user.getId(), code);
         req.setAttribute("msg", msg);
         req.setAttribute("activityId", activityId);
+        req.setAttribute("code", code);
         req.getRequestDispatcher("/WEB-INF/views/student/signResult.jsp").forward(req, resp);
     }
 }

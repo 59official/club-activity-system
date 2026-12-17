@@ -44,7 +44,7 @@ setInterval(function(){
 <div class="container">
   <div class="card">
     <h2>学生账号管理</h2>
-    <c:if test="${not empty msg}"><div class="msg">${msg}</div></c:if>
+    <c:if test="${not empty param.msg}"><div class="msg">${param.msg}</div></c:if>
     <table>
       <thead><tr><th>账号</th><th>姓名</th><th>状态</th><th>操作</th></tr></thead>
       <tbody>
@@ -68,6 +68,24 @@ setInterval(function(){
       </c:forEach>
       </tbody>
     </table>
+    <c:if test="${empty users}"><div class="msg">还没有学生账号</div></c:if>
+  </div>
+  <div class="card">
+    <h2>新增学生账号</h2>
+    <p class="field-hint" style="margin-bottom:8px">可以直接在这里帮学生开账号；学生也可以在登录页点「注册学生账号」自助注册。</p>
+    <form method="post" action="${pageContext.request.contextPath}/admin/users" novalidate>
+      <input type="hidden" name="action" value="create">
+      <label for="nu">登录名<span class="req">*</span></label>
+      <input type="text" id="nu" name="username" value="<c:out value='${form.username}'/>" placeholder="3–20 位字母、数字或下划线" class="${not empty errors.username ? 'invalid' : ''}">
+      <c:if test="${not empty errors.username}"><div class="err-msg">${errors.username}</div></c:if>
+      <label for="nr">姓名<span class="req">*</span></label>
+      <input type="text" id="nr" name="realName" value="<c:out value='${form.realName}'/>" placeholder="学生的真实姓名" class="${not empty errors.realName ? 'invalid' : ''}">
+      <c:if test="${not empty errors.realName}"><div class="err-msg">${errors.realName}</div></c:if>
+      <label for="np">初始密码<span class="req">*</span></label>
+      <input type="text" id="np" name="password" placeholder="至少 6 位" class="${not empty errors.password ? 'invalid' : ''}">
+      <c:if test="${not empty errors.password}"><div class="err-msg">${errors.password}</div></c:if>
+      <button class="btn" type="submit" style="margin-top:14px">创建学生账号</button>
+    </form>
   </div>
 </div>
 
