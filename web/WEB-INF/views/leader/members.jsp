@@ -16,7 +16,10 @@
     <c:if test="${not empty sessionScope.user}">
       <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
       <a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
+      <a href="${pageContext.request.contextPath}/leader/clubApplies">入团申请</a>
       <a href="${pageContext.request.contextPath}/leader/members">社团成员</a>
+      <a href="${pageContext.request.contextPath}/announcements">公告</a>
+      <a href="${pageContext.request.contextPath}/profile">个人中心</a>
       <a href="${pageContext.request.contextPath}/logout">退出(${sessionScope.user.realName})</a>
     </c:if>
     <span id="online">在线: <b id="ocnt">…</b></span>
@@ -39,13 +42,16 @@ setInterval(function(){
       </c:when>
       <c:otherwise>
         <h2>社团成员 · ${club.name}</h2>
-        <p class="muted">共 <b style="color:var(--brand)">${empty list ? 0 : list.size()}</b> 位社员</p>
+        <c:if test="${not empty param.msg}"><div class="msg"><c:out value="${param.msg}"/></div></c:if>
+        <p class="muted">共 <b style="color:var(--brand)">${empty list ? 0 : list.size()}</b> 位社员 ·
+          有 <a href="${pageContext.request.contextPath}/leader/clubApplies"><b>${pendingCount}</b> 条入团申请待审核</a>
+        </p>
         <c:if test="${empty list}">
           <div class="empty"><div class="big">👥</div>还没有学生加入本社团</div>
         </c:if>
         <div style="overflow-x:auto">
         <table>
-          <thead><tr><th>#</th><th>账号</th><th>姓名</th><th>加入时间</th></tr></thead>
+          <thead><tr><th>#</th><th>账号</th><th>姓名</th><th>加入时间</th><th>操作</th></tr></thead>
           <tbody>
           <c:forEach var="m" items="${list}" varStatus="s">
             <tr>
@@ -53,6 +59,14 @@ setInterval(function(){
               <td>${m.username}</td>
               <td>${m.realName}</td>
               <td><fmt:formatDate value="${m.joinedAt}" pattern="yyyy-MM-dd HH:mm"/></td>
+              <td>
+                <form method="post" action="${pageContext.request.contextPath}/leader/members" style="display:inline"
+                      onsubmit="return confirm('确定把「${m.realName}」移出社团吗？')">
+                  <input type="hidden" name="action" value="remove">
+                  <input type="hidden" name="userId" value="${m.userId}">
+                  <button class="btn ghost" type="submit">移出社团</button>
+                </form>
+              </td>
             </tr>
           </c:forEach>
           </tbody>

@@ -14,15 +14,18 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** 管理员：学生账号管理（新增 / 启用 / 禁用）。 */
+/** 管理员：学生账号管理（新增 / 启用禁用 / 重置密码 / 删除 / 搜索）。 */
 public class AdminUsersServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        // 列出所有学生（含已禁用，否则禁用之后就再也启不回来了）
-        List<User> users = new UserDao().findByRole("student");
+        String q = req.getParameter("q");
+        if (q == null) q = "";
+        q = q.trim();
+        List<User> users = new UserDao().searchStudents(q);
         req.setAttribute("users", users);
+        req.setAttribute("q", q);
         req.getRequestDispatcher("/WEB-INF/views/admin/users.jsp").forward(req, resp);
     }
 
@@ -34,8 +37,26 @@ public class AdminUsersServlet extends HttpServlet {
             create(req, resp);
             return;
         }
+        if ("reset".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            boolean ok = new UserService().resetPassword(id);
+            String msg = ok ? "密码已重置为 123456，请提醒学生尽快登录修改密码" : "重置失败：账号不存在";
+            back(req, resp, msg);
+            return;
+        }
+        if ("delete".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            String r = new UserService().deleteStudent(id);
+            back(req, resp, "OK".equals(r) ? "学生账号已删除" : r);
+            return;
+        }
         int id = Integer.parseInt(req.getParameter("id"));
         String msg = new UserService().toggleEnabled(id) > 0 ? "账号状态已切换" : "操作失败";
+        back(req, resp, msg);
+    }
+
+    private void back(HttpServletRequest req, HttpServletResponse resp, String msg)
+            throws IOException {
         resp.sendRedirect(req.getContextPath() + "/admin/users?msg=" + URLEncoder.encode(msg, "UTF-8"));
     }
 
@@ -86,8 +107,7 @@ public class AdminUsersServlet extends HttpServlet {
             doGet(req, resp);
             return;
         }
-        resp.sendRedirect(req.getContextPath() + "/admin/users?msg="
-                + URLEncoder.encode("已创建学生账号：" + username, "UTF-8"));
+        back(req, resp, "已创建学生账号：" + username);
     }
 
     private static String trim(String s) { return s == null ? "" : s.trim(); }

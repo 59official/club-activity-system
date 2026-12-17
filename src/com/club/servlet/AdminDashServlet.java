@@ -1,7 +1,11 @@
 package com.club.servlet;
 
 import com.club.dao.ActivityDao;
+import com.club.dao.AnnouncementDao;
+import com.club.dao.ClubDao;
+import com.club.dao.ClubMemberDao;
 import com.club.dao.RegistrationDao;
+import com.club.dao.UserDao;
 import com.club.entity.Activity;
 
 import javax.servlet.ServletException;
@@ -33,6 +37,10 @@ public class AdminDashServlet extends HttpServlet {
         req.setAttribute("regCount", totalReg);
         req.setAttribute("signedCount", signed);
         req.setAttribute("pendingCount", new ActivityDao().countByAuditStatus("PENDING"));
+        req.setAttribute("clubCount", new ClubDao().findAll().size());
+        req.setAttribute("studentCount", new UserDao().countByRole("student"));
+        req.setAttribute("pendingClubApplyCount", new ClubMemberDao().countPendingAll());
+        req.setAttribute("announcementCount", new AnnouncementDao().count());
         req.getRequestDispatcher("/WEB-INF/views/admin/dashboard.jsp").forward(req, resp);
     }
 }

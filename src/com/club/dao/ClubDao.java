@@ -13,6 +13,14 @@ public class ClubDao {
             "SELECT c.* FROM club c ORDER BY c.id", Club.class);
     }
 
+    /** 管理后台：社团 + 对应社团账号（负责人登录名 / 姓名 / 启用状态）。 */
+    public List<Club> findAllWithLeader() {
+        return DBUtil.queryList(
+            "SELECT c.*, u.username AS leader_username, u.real_name AS leader_real_name, " +
+            "u.enabled AS leader_enabled FROM club c LEFT JOIN sys_user u ON u.id = c.leader_id " +
+            "ORDER BY c.id", Club.class);
+    }
+
     public int insert(Club c) {
         return DBUtil.update(
             "INSERT INTO club(name, description, leader_id, publish_permission) VALUES(?,?,?,?)",

@@ -19,13 +19,17 @@
         <c:when test="${sessionScope.user.role == 'admin'}"><a href="${pageContext.request.contextPath}/admin/dashboard">管理后台</a>
       <a href="${pageContext.request.contextPath}/admin/activities">活动审核</a></c:when>
         <c:when test="${sessionScope.user.role == 'leader'}"><a href="${pageContext.request.contextPath}/leader/activities">我的活动</a>
-      <a href="${pageContext.request.contextPath}/leader/members">社团成员</a></c:when>
+      <a href="${pageContext.request.contextPath}<a href="${pageContext.request.contextPath}/leader/clubApplies">入团申请</a>
+        /leader/members">社团成员</a></c:when>
         <c:otherwise>
           <a href="${pageContext.request.contextPath}/student/clubs">社团广场</a>
+        <a href="${pageContext.request.contextPath}/student/myClubs">我的社团</a>
       <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
           <a href="${pageContext.request.contextPath}/student/signIn">现场签到</a>
         </c:otherwise>
       </c:choose>
+      <a href="${pageContext.request.contextPath}<a href="${pageContext.request.contextPath}/announcements">公告</a>
+      <a href="${pageContext.request.contextPath}<a href="${pageContext.request.contextPath}/profile">个人中心</a>
       <a href="${pageContext.request.contextPath}/logout">退出(${sessionScope.user.realName})</a>
     </c:if>
     <span id="online">在线: <b id="ocnt">…</b></span>

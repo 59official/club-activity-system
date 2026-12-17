@@ -7,6 +7,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import java.net.URLEncoder;
 
 /**
  * 角色鉴权过滤器：
@@ -44,7 +45,9 @@ public class AuthFilter implements Filter {
 
     private void block(HttpServletRequest req, HttpServletResponse resp, String msg)
             throws IOException {
-        resp.sendRedirect(req.getContextPath() + "/login?msg=" + msg);
+        // Location 头必须是 ASCII：中文提示先做 URL 编码，页面再按 param.msg 解码显示
+        resp.sendRedirect(req.getContextPath() + "/login?msg="
+                + URLEncoder.encode(msg, "UTF-8"));
     }
 
     @Override

@@ -15,8 +15,11 @@
     <c:if test="${not empty sessionScope.user}">
       <a href="${pageContext.request.contextPath}/activities">活动大厅</a>
       <a href="${pageContext.request.contextPath}/student/clubs">社团广场</a>
+      <a href="${pageContext.request.contextPath}/student/myClubs">我的社团</a>
       <a href="${pageContext.request.contextPath}/student/myRegistrations">我的报名</a>
       <a href="${pageContext.request.contextPath}/student/signIn">现场签到</a>
+      <a href="${pageContext.request.contextPath}/announcements">公告</a>
+      <a href="${pageContext.request.contextPath}/profile">个人中心</a>
       <a href="${pageContext.request.contextPath}/logout">退出(${sessionScope.user.realName})</a>
     </c:if>
     <span id="online">在线: <b id="ocnt">…</b></span>
@@ -41,7 +44,8 @@ setInterval(function(){
       <button class="btn" type="submit">🔍 搜索</button>
       <a class="btn ghost" href="${pageContext.request.contextPath}/student/clubs">重置</a>
     </form>
-    <p class="muted">共 ${total} 个社团，点击「加入社团」即可成为社员</p>
+    <p class="muted">共 ${total} 个社团。想加入哪个社团就点「申请加入」，等社团负责人审核通过后你就正式成为社员啦。
+      你还有 <a href="${pageContext.request.contextPath}/student/myClubs"><b>${pendingCount}</b> 条待审核的入团申请</a>可以查看进度。</p>
 
     <c:if test="${empty clubs}">
       <div class="empty"><div class="big">🏛️</div>没有找到符合条件的社团</div>
@@ -57,6 +61,8 @@ setInterval(function(){
             </div>
             <c:choose>
               <c:when test="${c.joined > 0}"><span class="tag open">已加入</span></c:when>
+              <c:when test="${c.applyStatus == 'PENDING'}"><span class="tag full">待审核</span></c:when>
+              <c:when test="${c.applyStatus == 'REJECTED'}"><span class="tag ended">已驳回</span></c:when>
               <c:otherwise><span class="tag muted">未加入</span></c:otherwise>
             </c:choose>
           </div>
@@ -64,19 +70,33 @@ setInterval(function(){
             <span>👤</span><b>负责人：${empty c.leaderName ? '—' : c.leaderName}</b>
             <span>📝</span><b>${empty c.description ? '暂无简介' : c.description}</b>
           </div>
-          <div class="ac-quota">
+
+          <c:if test="${c.applyStatus == 'REJECTED' and not empty c.applyRemark}">
+            <div class="err-msg" style="margin:6px 0 2px">驳回理由：<c:out value="${c.applyRemark}"/></div>
+          </c:if>
+
+          <div class="ac-quota" style="flex-direction:column;align-items:stretch;gap:8px">
             <span class="muted">成员 <b style="color:var(--ink)">${c.memberCount}</b> 人</span>
+
             <c:choose>
               <c:when test="${c.joined > 0}">
-                <form method="post" action="${pageContext.request.contextPath}/student/club/quit" style="margin:0">
+                <form method="post" action="${pageContext.request.contextPath}/student/club/quit" style="margin:0;text-align:right">
                   <input type="hidden" name="clubId" value="${c.id}">
                   <button class="btn ghost" type="submit">退出社团</button>
                 </form>
               </c:when>
-              <c:otherwise>
-                <form method="post" action="${pageContext.request.contextPath}/student/club/join" style="margin:0">
+              <c:when test="${c.applyStatus == 'PENDING'}">
+                <form method="post" action="${pageContext.request.contextPath}/student/club/apply" style="margin:0;text-align:right">
                   <input type="hidden" name="clubId" value="${c.id}">
-                  <button class="btn" type="submit">加入社团</button>
+                  <input type="hidden" name="action" value="withdraw">
+                  <button class="btn ghost" type="submit">撤回申请（等待审核中）</button>
+                </form>
+              </c:when>
+              <c:otherwise>
+                <form method="post" action="${pageContext.request.contextPath}/student/club/apply" style="margin:0">
+                  <input type="hidden" name="clubId" value="${c.id}">
+                  <input type="text" name="reason" maxlength="200" placeholder="想加入的理由（选填，不超过 200 字）" style="margin-bottom:6px">
+                  <div style="text-align:right"><button class="btn" type="submit">${c.applyStatus == 'REJECTED' ? '重新申请' : '申请加入'}</button></div>
                 </form>
               </c:otherwise>
             </c:choose>

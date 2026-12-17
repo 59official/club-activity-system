@@ -38,4 +38,28 @@ public class UserDao {
     public int updateEnabled(int id, int enabled) {
         return DBUtil.update("UPDATE sys_user SET enabled = ? WHERE id = ?", enabled, id);
     }
+
+    public int updatePassword(int id, String md5Password) {
+        return DBUtil.update("UPDATE sys_user SET password = ? WHERE id = ?", md5Password, id);
+    }
+
+    public int deleteById(int id) {
+        return DBUtil.update("DELETE FROM sys_user WHERE id = ?", id);
+    }
+
+    /** 学生账号搜索（账号 / 姓名）。 */
+    public List<User> searchStudents(String keyword) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return findByRole("student");
+        }
+        String like = "%" + keyword.trim() + "%";
+        return DBUtil.queryList(
+            "SELECT * FROM sys_user WHERE role = 'student' AND (username LIKE ? OR real_name LIKE ?) ORDER BY id",
+            User.class, like, like);
+    }
+
+    public int countByRole(String role) {
+        Integer n = DBUtil.queryOne("SELECT COUNT(*) FROM sys_user WHERE role = ?", Integer.class, role);
+        return n == null ? 0 : n;
+    }
 }

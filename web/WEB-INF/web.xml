@@ -213,12 +213,57 @@
   </servlet-mapping>
 
   <servlet>
-    <servlet-name>ClubJoinServlet</servlet-name>
-    <servlet-class>com.club.servlet.ClubJoinServlet</servlet-class>
+    <servlet-name>ClubApplyServlet</servlet-name>
+    <servlet-class>com.club.servlet.ClubApplyServlet</servlet-class>
   </servlet>
   <servlet-mapping>
-    <servlet-name>ClubJoinServlet</servlet-name>
-    <url-pattern>/student/club/join</url-pattern>
+    <servlet-name>ClubApplyServlet</servlet-name>
+    <url-pattern>/student/club/apply</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>StudentMyClubsServlet</servlet-name>
+    <servlet-class>com.club.servlet.StudentMyClubsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>StudentMyClubsServlet</servlet-name>
+    <url-pattern>/student/myClubs</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>LeaderClubAppliesServlet</servlet-name>
+    <servlet-class>com.club.servlet.LeaderClubAppliesServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>LeaderClubAppliesServlet</servlet-name>
+    <url-pattern>/leader/clubApplies</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ProfileServlet</servlet-name>
+    <servlet-class>com.club.servlet.ProfileServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ProfileServlet</servlet-name>
+    <url-pattern>/profile</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>AnnouncementServlet</servlet-name>
+    <servlet-class>com.club.servlet.AnnouncementServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AnnouncementServlet</servlet-name>
+    <url-pattern>/announcements</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>AdminAnnouncementsServlet</servlet-name>
+    <servlet-class>com.club.servlet.AdminAnnouncementsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AdminAnnouncementsServlet</servlet-name>
+    <url-pattern>/admin/announcements</url-pattern>
   </servlet-mapping>
 
   <servlet>

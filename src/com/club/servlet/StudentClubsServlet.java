@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-/** 学生：社团广场（浏览全部社团、加入 / 退出）。 */
+/** 学生：社团广场（浏览社团、查看申请状态、申请加入 / 撤回申请 / 退团）。 */
 public class StudentClubsServlet extends HttpServlet {
 
     @Override
@@ -24,6 +24,7 @@ public class StudentClubsServlet extends HttpServlet {
         req.setAttribute("clubs", clubs);
         req.setAttribute("keyword", keyword == null ? "" : keyword);
         req.setAttribute("total", clubs.size());
+        req.setAttribute("pendingCount", service.pendingCountAll());
         req.getRequestDispatcher("/WEB-INF/views/student/clubs.jsp").forward(req, resp);
     }
 }
