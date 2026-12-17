@@ -25,7 +25,7 @@
     <button type="submit">登 录</button>
   </form>
   <div class="tip">
-    演示账号：<b>admin</b>（管理员）· <b>leader1</b>（计算机协会）· <b>leader2</b>（青志协）<br>
+    演示账号：<b>admin</b>（管理员）· <b>leader1</b> / <b>leader2</b>（社团负责人）<br>
     学生：<b>student1~4</b>　密码均为 <b>123456</b>
   </div>
 </div>
