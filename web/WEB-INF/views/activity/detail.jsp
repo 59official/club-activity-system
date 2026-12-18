@@ -105,7 +105,7 @@ setInterval(function(){
         <c:if test="${not empty regStatus}">
           <p style="margin-top:16px">
             <span class="tag ${regStatus == 'SIGNED' ? 'info' : (regStatus == 'ABSENT' ? 'ended' : 'open')}">${regStatus == 'SIGNED' ? '已签到' : (regStatus == 'ABSENT' ? '已标记缺席' : '已报名')}</span>
-            <c:if test="${regStatus == 'REGISTERED' && activity.regOpen == 1 && activity.status == 0}">
+            <c:if test="${regStatus == 'REGISTERED' && activity.status == 0}">
               <form method="post" action="${pageContext.request.contextPath}/student/register/${activity.id}" style="display:inline;margin-left:10px" onsubmit="return confirm('确定要取消报名吗？');">
                 <input type="hidden" name="action" value="cancel">
                 <button class="btn ghost" type="submit">取消报名</button>

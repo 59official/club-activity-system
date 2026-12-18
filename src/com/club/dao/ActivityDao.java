@@ -88,6 +88,12 @@ public class ActivityDao {
             "UPDATE activity SET reg_open = 0 WHERE id = ? AND reg_open = 1", activityId);
     }
 
+    /** 取消报名释放名额后重新开放报名：仅对审核通过且仍在报名中的活动生效。 */
+    public int reopenRegOpen(int activityId) {
+        return DBUtil.update(
+            "UPDATE activity SET reg_open = 1 WHERE id = ? AND reg_open = 0 AND status = 0 AND audit_status = 'APPROVED'", activityId);
+    }
+
     public int updateStatus(int id, int status) {
         return DBUtil.update("UPDATE activity SET status = ? WHERE id = ?", status, id);
     }

@@ -55,10 +55,18 @@ public class RegistrationService {
     public String cancel(int activityId, int userId) {
         Activity a = activityDao.findById(activityId);
         if (a == null) return "活动不存在";
+        Registration r = regDao.find(activityId, userId);
+        if (r == null) return "未找到可取消的报名";
+        if (!"REGISTERED".equals(r.getStatus())) return "已签到或已标记缺席，不能取消报名";
+        if (a.getStatus() != null && (a.getStatus() == 3 || a.getStatus() == 4)) return "该活动已结束或已终止，不能取消报名";
         if (a.getRegDeadline().before(new Timestamp(System.currentTimeMillis()))) {
             return "报名已截止，不能取消";
         }
         int rows = regDao.delete(activityId, userId);
+        if (rows > 0 && a.getRegOpen() != null && a.getRegOpen() == 0) {
+            // 取消后释放名额：若此前因满员自动关闭报名，则重新开放
+            activityDao.reopenRegOpen(activityId);
+        }
         return rows > 0 ? "OK" : "未找到可取消的报名";
     }
 
